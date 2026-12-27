@@ -1,7 +1,36 @@
-package main
+ package main 
+  
+  import  (
 
-import "fmt"
+	 "log"
+	  "net/http"
+	  "time"
 
-func main() {
-	fmt.Println("olx-api server is running ...")
-}
+  )
+
+
+   func main  () {
+	 mux := http.NewServeMux()
+	 mux.HandleFunc("GET /healthz", func (w http.ResponseWriter, r *http.Request) {
+		  w.Header().Set ("Content-Type", "application/json")
+	     w.WriteHeader(http.StatusOK)
+
+		 w.Write([]byte(`{status: "ok"}`))
+	 }	)
+	  srv := http.Server {
+		 Addr: ":8090",
+		 Handler: mux,
+		 	ReadTimeout: 5 * time.Second,
+		 WriteTimeout: 10 * time.Second,
+		  IdleTimeout: 15 * time.Second,
+	  }
+
+
+
+
+	 err :=srv.ListenAndServe ()
+	  if err != nil {
+		  log.Fatalf ("server failed : %v", err	)
+
+	  }
+   }
