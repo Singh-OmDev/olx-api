@@ -8,7 +8,7 @@
 
   )
 
-
+// http server for health check 
    func main  () {
 	 mux := http.NewServeMux()
 	 mux.HandleFunc("GET /healthz", func (w http.ResponseWriter, r *http.Request) {
